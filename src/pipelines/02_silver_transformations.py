@@ -1,0 +1,32 @@
+from pathlib import Path
+from databricks.connect import DatabricksSession
+
+# Connect to Databricks Serverless inside the Databricks virtual environment
+spark = DatabricksSession.builder.serverless().getOrCreate()
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+SILVER_SQL_DIR = PROJECT_ROOT / "sql" / "silver"
+
+# 1. Create Silver tables if they do not exist yet
+ddl_text = (SILVER_SQL_DIR / "00_create_silver_tables.sql").read_text()
+for statement in ddl_text.split(";"):
+    if statement.strip():
+        spark.sql(statement)
+
+# 2. Run Silver merges strictly in dependency order (1 statement per file)
+MERGE_FILES = [
+    "01_merge_products.sql",
+    "02_merge_customers.sql",
+    "03_merge_orders_quarantine.sql",
+    "04_merge_orders.sql",
+]
+
+for filename in MERGE_FILES:
+    print(f"Running {filename}...")
+    sql_text = (SILVER_SQL_DIR / filename).read_text()
+    spark.sql(sql_text)
+
+# 3. Print row counts to confirm
+for table in ["products", "customers", "orders_quarantine", "orders"]:
+    count = spark.table(f"ecommerce_lakehouse.silver.{table}").count()
+    print(f"silver.{table:<18}: {count}")
