@@ -9,8 +9,6 @@ if spark is None:
         spark = DatabricksSession.builder.serverless().getOrCreate()
     except Exception:
         spark = SparkSession.builder.getOrCreate()
-# Connect to Databricks Serverless inside the Databricks virtual environment
-spark = DatabricksSession.builder.serverless().getOrCreate()
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 GOLD_SQL_DIR = PROJECT_ROOT / "sql" / "gold"
