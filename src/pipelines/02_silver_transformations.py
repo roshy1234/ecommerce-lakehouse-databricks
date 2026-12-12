@@ -10,7 +10,8 @@ if spark is None:
     except Exception:
         spark = SparkSession.builder.getOrCreate()
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+start_dir = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd().resolve()
+PROJECT_ROOT = next(p for p in [start_dir, *start_dir.parents] if (p / "sql").is_dir())
 SILVER_SQL_DIR = PROJECT_ROOT / "sql" / "silver"
 
 # 1. Create Silver tables if they do not exist yet
