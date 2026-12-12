@@ -1,6 +1,14 @@
 from pathlib import Path
-from databricks.connect import DatabricksSession
 
+from pyspark.sql import SparkSession
+
+spark = SparkSession.getActiveSession()
+if spark is None:
+    try:
+        from databricks.connect import DatabricksSession
+        spark = DatabricksSession.builder.serverless().getOrCreate()
+    except Exception:
+        spark = SparkSession.builder.getOrCreate()
 # Connect to Databricks Serverless inside the Databricks virtual environment
 spark = DatabricksSession.builder.serverless().getOrCreate()
 

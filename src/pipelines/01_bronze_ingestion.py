@@ -1,6 +1,14 @@
-from databricks.connect import DatabricksSession
 from pyspark.sql import functions as F
 
+from pyspark.sql import SparkSession
+
+spark = SparkSession.getActiveSession()
+if spark is None:
+    try:
+        from databricks.connect import DatabricksSession
+        spark = DatabricksSession.builder.serverless().getOrCreate()
+    except Exception:
+        spark = SparkSession.builder.getOrCreate()
 # Connect to Databricks Serverless (delete this line if running in a Databricks Notebook)
 spark = DatabricksSession.builder.serverless().getOrCreate()
 
