@@ -9,8 +9,6 @@ if spark is None:
         spark = DatabricksSession.builder.serverless().getOrCreate()
     except Exception:
         spark = SparkSession.builder.getOrCreate()
-# Connect to Databricks Serverless (delete this line if running in a Databricks Notebook)
-spark = DatabricksSession.builder.serverless().getOrCreate()
 
 CATALOG = "ecommerce_lakehouse"
 
