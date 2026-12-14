@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 from pyspark.sql import SparkSession
 
 # Works in both Databricks Lakeflow Jobs and VS Code SSH ($DATABRICKS_VIRTUAL_ENV)
@@ -6,7 +8,7 @@ if spark is None:
     try:
         from databricks.connect import DatabricksSession
         spark = DatabricksSession.builder.serverless().getOrCreate()
-    except Exception:
+    except (ImportError, RuntimeError):
         spark = SparkSession.builder.getOrCreate()
 
 # Every query below returns a single integer: 0 = PASS, any non-zero value = FAIL
