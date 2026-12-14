@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Generate deterministic incremental e-commerce batches into a Unity Catalog Volume.
 
 Usage:
