@@ -1,13 +1,14 @@
-from pyspark.sql import functions as F
+#!/usr/bin/env python3
 
 from pyspark.sql import SparkSession
+from pyspark.sql import functions as F
 
 spark = SparkSession.getActiveSession()
 if spark is None:
     try:
         from databricks.connect import DatabricksSession
         spark = DatabricksSession.builder.serverless().getOrCreate()
-    except Exception:
+    except (ImportError, RuntimeError):
         spark = SparkSession.builder.getOrCreate()
 
 CATALOG = "ecommerce_lakehouse"
