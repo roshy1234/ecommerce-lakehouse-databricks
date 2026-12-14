@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 from pathlib import Path
 
 from pyspark.sql import SparkSession
@@ -7,7 +9,7 @@ if spark is None:
     try:
         from databricks.connect import DatabricksSession
         spark = DatabricksSession.builder.serverless().getOrCreate()
-    except Exception:
+    except (ImportError, RuntimeError):
         spark = SparkSession.builder.getOrCreate()
 
 start_dir = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd().resolve()
