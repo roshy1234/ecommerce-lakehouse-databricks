@@ -47,6 +47,100 @@
       "layout": [
         {
           "widget": {
+            "name": "filter_loyalty_tier",
+            "queries": [
+              {
+                "name": "filter_8c0d48ee_loyalty_tier",
+                "query": {
+                  "datasetName": "8c0d48ee",
+                  "fields": [
+                    {
+                      "name": "loyalty_tier",
+                      "expression": "`loyalty_tier`"
+                    },
+                    {
+                      "name": "loyalty_tier_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "loyalty_tier",
+                    "displayName": "Loyalty Tier",
+                    "queryName": "filter_8c0d48ee_loyalty_tier"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Loyalty Tier"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_category",
+            "queries": [
+              {
+                "name": "filter_8c0d48ee_category",
+                "query": {
+                  "datasetName": "8c0d48ee",
+                  "fields": [
+                    {
+                      "name": "category",
+                      "expression": "`category`"
+                    },
+                    {
+                      "name": "category_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "category",
+                    "displayName": "Category",
+                    "queryName": "filter_8c0d48ee_category"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Category"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
             "name": "kpi_total_revenue",
             "queries": [
               {
@@ -83,7 +177,7 @@
           },
           "position": {
             "x": 0,
-            "y": 0,
+            "y": 2,
             "width": 4,
             "height": 3
           }
@@ -126,7 +220,7 @@
           },
           "position": {
             "x": 4,
-            "y": 0,
+            "y": 2,
             "width": 4,
             "height": 3
           }
@@ -169,7 +263,7 @@
           },
           "position": {
             "x": 8,
-            "y": 0,
+            "y": 2,
             "width": 4,
             "height": 3
           }
@@ -226,7 +320,7 @@
           },
           "position": {
             "x": 0,
-            "y": 3,
+            "y": 5,
             "width": 6,
             "height": 6
           }
@@ -294,7 +388,7 @@
           },
           "position": {
             "x": 6,
-            "y": 3,
+            "y": 5,
             "width": 6,
             "height": 6
           }
@@ -351,7 +445,7 @@
           },
           "position": {
             "x": 0,
-            "y": 9,
+            "y": 11,
             "width": 5,
             "height": 6
           }
@@ -410,7 +504,7 @@
           },
           "position": {
             "x": 5,
-            "y": 9,
+            "y": 11,
             "width": 7,
             "height": 6
           }
