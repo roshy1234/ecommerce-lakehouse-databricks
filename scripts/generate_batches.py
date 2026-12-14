@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Generate deterministic incremental e-commerce batches into a Unity Catalog Volume.
 
 Usage:
@@ -13,12 +14,13 @@ import argparse
 import csv
 import json
 import random
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
-from faker import Faker # type: ignore
 
-BASE_TIME = datetime(2026, 11, 1, 9, 0, 0, tzinfo=timezone.utc)
+from faker import Faker  # type: ignore
+
+BASE_TIME = datetime(2026, 11, 1, 9, 0, 0, tzinfo=UTC)
 CATEGORIES = ["Electronics", "Home & Kitchen", "Apparel", "Books", "Fitness", "Accessories"]
 LOYALTY_TIERS = ["Bronze", "Silver", "Gold", "Platinum"]
 ORDER_STATUSES = ["PENDING", "PROCESSING", "SHIPPED", "DELIVERED"]
